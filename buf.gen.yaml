@@ -1,0 +1,28 @@
+version: v2
+clean: true
+managed:
+  enabled: true
+  disable:
+    - module: buf.build/bufbuild/protovalidate
+    - module: buf.build/googleapis/googleapis
+  override:
+    - file_option: go_package_prefix
+      value: github.com/gbbelskij/diplom/api/gen/go
+plugins:
+  - local: [go, -C, tools, tool, protoc-gen-go]
+    out: api/gen/go
+    opt: paths=source_relative
+  - local: [go, -C, tools, tool, protoc-gen-go-grpc]
+    out: api/gen/go
+    opt: paths=source_relative
+  - local: [go, -C, tools, tool, protoc-gen-grpc-gateway]
+    out: api/gen/go
+    opt: paths=source_relative
+  - local: [go, -C, tools, tool, protoc-gen-openapi]
+    out: api/gen/openapi
+    strategy: all
+    opt:
+      - title=Config Platform API
+      - version=v1
+      - enum_type=string
+      - fq_schema_naming=false

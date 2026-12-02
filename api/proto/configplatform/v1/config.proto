@@ -1,0 +1,370 @@
+syntax = "proto3";
+
+package configplatform.v1;
+
+import "buf/validate/validate.proto";
+import "configplatform/v1/events.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service ConfigService {
+  rpc CreateNamespace(CreateNamespaceRequest) returns (CreateNamespaceResponse) {
+    option (google.api.http) = {
+      post: "/v1/namespaces"
+      body: "*"
+    };
+  }
+
+  rpc GetNamespace(GetNamespaceRequest) returns (GetNamespaceResponse) {
+    option (google.api.http) = {get: "/v1/namespaces/{name}"};
+  }
+
+  rpc ListNamespaces(ListNamespacesRequest) returns (ListNamespacesResponse) {
+    option (google.api.http) = {get: "/v1/namespaces"};
+  }
+
+  rpc ListConfigs(ListConfigsRequest) returns (ListConfigsResponse) {
+    option (google.api.http) = {get: "/v1/namespaces/{namespace}/configs"};
+  }
+
+  rpc PutConfig(PutConfigRequest) returns (PutConfigResponse) {
+    option (google.api.http) = {
+      put: "/v1/namespaces/{namespace}/configs/{key}"
+      body: "*"
+    };
+  }
+
+  rpc GetConfig(GetConfigRequest) returns (GetConfigResponse) {
+    option (google.api.http) = {get: "/v1/namespaces/{namespace}/configs/{key}"};
+  }
+
+  rpc ListVersions(ListVersionsRequest) returns (ListVersionsResponse) {
+    option (google.api.http) = {get: "/v1/namespaces/{namespace}/configs/{key}/versions"};
+  }
+
+  rpc DiffVersions(DiffVersionsRequest) returns (DiffVersionsResponse) {
+    option (google.api.http) = {get: "/v1/namespaces/{namespace}/configs/{key}/diff"};
+  }
+
+  rpc Rollback(RollbackRequest) returns (RollbackResponse) {
+    option (google.api.http) = {
+      post: "/v1/namespaces/{namespace}/configs/{key}:rollback"
+      body: "*"
+    };
+  }
+
+  rpc DeleteConfig(DeleteConfigRequest) returns (DeleteConfigResponse) {
+    option (google.api.http) = {delete: "/v1/namespaces/{namespace}/configs/{key}"};
+  }
+
+  rpc ValidateConfig(ValidateConfigRequest) returns (ValidateConfigResponse) {
+    option (google.api.http) = {
+      post: "/v1/namespaces/{namespace}/configs/{key}:validate"
+      body: "*"
+    };
+  }
+
+  rpc PutSchema(PutSchemaRequest) returns (PutSchemaResponse) {
+    option (google.api.http) = {
+      put: "/v1/namespaces/{namespace}/schemas/{name}"
+      body: "*"
+    };
+  }
+
+  rpc GetSchema(GetSchemaRequest) returns (GetSchemaResponse) {
+    option (google.api.http) = {get: "/v1/namespaces/{namespace}/schemas/{name}"};
+  }
+
+  rpc ListSchemas(ListSchemasRequest) returns (ListSchemasResponse) {
+    option (google.api.http) = {get: "/v1/namespaces/{namespace}/schemas"};
+  }
+
+  rpc ListAudit(ListAuditRequest) returns (ListAuditResponse) {
+    option (google.api.http) = {get: "/v1/audit"};
+  }
+}
+
+message Namespace {
+  string name = 1;
+  string description = 2;
+  int64 config_count = 3;
+  google.protobuf.Timestamp created_at = 4;
+}
+
+message SchemaRef {
+  string name = 1 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  int32 version = 2 [(buf.validate.field).int32 = {gte: 0}];
+}
+
+message ConfigSummary {
+  string namespace = 1;
+  string key = 2;
+  ConfigKind kind = 3;
+  int64 current_version = 4;
+  SchemaRef schema = 5;
+  bool deleted = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message ConfigVersion {
+  string namespace = 1;
+  string key = 2;
+  ConfigKind kind = 3;
+  int64 version = 4;
+  int64 revision = 5;
+  ChangeType change_type = 6;
+  string content = 7;
+  string content_hash = 8;
+  string author = 9;
+  string comment = 10;
+  int64 restored_from = 11;
+  google.protobuf.Timestamp created_at = 12;
+}
+
+message Schema {
+  string namespace = 1;
+  string name = 2;
+  int32 version = 3;
+  string json_schema = 4;
+  string author = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+enum AuditAction {
+  AUDIT_ACTION_UNSPECIFIED = 0;
+  AUDIT_ACTION_NAMESPACE_CREATE = 1;
+  AUDIT_ACTION_CONFIG_PUT = 2;
+  AUDIT_ACTION_CONFIG_ROLLBACK = 3;
+  AUDIT_ACTION_CONFIG_DELETE = 4;
+  AUDIT_ACTION_SCHEMA_PUT = 5;
+}
+
+message AuditEntry {
+  int64 id = 1;
+  string namespace = 2;
+  string actor = 3;
+  AuditAction action = 4;
+  string target = 5;
+  int64 version = 6;
+  string diff = 7;
+  string comment = 8;
+  google.protobuf.Timestamp created_at = 9;
+}
+
+message ValidationViolation {
+  string path = 1;
+  string message = 2;
+}
+
+message CreateNamespaceRequest {
+  string name = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string description = 2 [(buf.validate.field).string = {max_len: 1024}];
+}
+
+message CreateNamespaceResponse {
+  Namespace namespace = 1;
+}
+
+message GetNamespaceRequest {
+  string name = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+}
+
+message GetNamespaceResponse {
+  Namespace namespace = 1;
+}
+
+message ListNamespacesRequest {
+  int32 page_size = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 500
+  }];
+  string page_token = 2 [(buf.validate.field).string = {max_len: 512}];
+  string query = 3 [(buf.validate.field).string = {max_len: 128}];
+}
+
+message ListNamespacesResponse {
+  repeated Namespace namespaces = 1;
+  string next_page_token = 2;
+}
+
+message ListConfigsRequest {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  int32 page_size = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 500
+  }];
+  string page_token = 3 [(buf.validate.field).string = {max_len: 512}];
+  string query = 4 [(buf.validate.field).string = {max_len: 128}];
+  ConfigKind kind = 5 [(buf.validate.field).enum = {defined_only: true}];
+  bool show_deleted = 6;
+}
+
+message ListConfigsResponse {
+  repeated ConfigSummary configs = 1;
+  string next_page_token = 2;
+}
+
+message PutConfigRequest {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string key = 2 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  string content = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_bytes: 1048576
+  }];
+  int64 expected_version = 4 [(buf.validate.field).int64 = {gte: 0}];
+  string comment = 5 [(buf.validate.field).string = {max_len: 1024}];
+  ConfigKind kind = 6 [(buf.validate.field).enum = {defined_only: true}];
+  SchemaRef schema = 7;
+}
+
+message PutConfigResponse {
+  ConfigVersion config = 1;
+}
+
+message GetConfigRequest {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string key = 2 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  int64 version = 3 [(buf.validate.field).int64 = {gte: 0}];
+}
+
+message GetConfigResponse {
+  ConfigVersion config = 1;
+  SchemaRef schema = 2;
+}
+
+message ListVersionsRequest {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string key = 2 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  int32 page_size = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 500
+  }];
+  string page_token = 4 [(buf.validate.field).string = {max_len: 512}];
+}
+
+message ListVersionsResponse {
+  repeated ConfigVersion versions = 1;
+  string next_page_token = 2;
+}
+
+message DiffVersionsRequest {
+  option (buf.validate.message).cel = {
+    id: "diff_versions.distinct"
+    message: "from_version and to_version must differ"
+    expression: "this.from_version != this.to_version"
+  };
+
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string key = 2 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  int64 from_version = 3 [(buf.validate.field).int64 = {gte: 1}];
+  int64 to_version = 4 [(buf.validate.field).int64 = {gte: 1}];
+}
+
+message DiffVersionsResponse {
+  ConfigVersion from = 1;
+  ConfigVersion to = 2;
+  string json_patch = 3;
+}
+
+message RollbackRequest {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string key = 2 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  int64 to_version = 3 [(buf.validate.field).int64 = {gte: 1}];
+  int64 expected_version = 4 [(buf.validate.field).int64 = {gte: 1}];
+  string comment = 5 [(buf.validate.field).string = {max_len: 1024}];
+}
+
+message RollbackResponse {
+  ConfigVersion config = 1;
+}
+
+message DeleteConfigRequest {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string key = 2 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  int64 expected_version = 3 [(buf.validate.field).int64 = {gte: 1}];
+  string comment = 4 [(buf.validate.field).string = {max_len: 1024}];
+}
+
+message DeleteConfigResponse {
+  ConfigVersion config = 1;
+}
+
+message ValidateConfigRequest {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string key = 2 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  string content = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_bytes: 1048576
+  }];
+  ConfigKind kind = 4 [(buf.validate.field).enum = {defined_only: true}];
+  SchemaRef schema = 5;
+}
+
+message ValidateConfigResponse {
+  bool valid = 1;
+  repeated ValidationViolation violations = 2;
+}
+
+message PutSchemaRequest {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string name = 2 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  string json_schema = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_bytes: 262144
+  }];
+}
+
+message PutSchemaResponse {
+  Schema schema = 1;
+}
+
+message GetSchemaRequest {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string name = 2 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  int32 version = 3 [(buf.validate.field).int32 = {gte: 0}];
+}
+
+message GetSchemaResponse {
+  Schema schema = 1;
+}
+
+message ListSchemasRequest {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  int32 page_size = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 500
+  }];
+  string page_token = 3 [(buf.validate.field).string = {max_len: 512}];
+}
+
+message ListSchemasResponse {
+  repeated Schema schemas = 1;
+  string next_page_token = 2;
+}
+
+message ListAuditRequest {
+  option (buf.validate.message).cel = {
+    id: "list_audit.time_range"
+    message: "start_time must be before end_time"
+    expression: "!has(this.start_time) || !has(this.end_time) || this.start_time < this.end_time"
+  };
+
+  string namespace = 1 [
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}
+  ];
+  string actor = 2 [(buf.validate.field).string = {max_len: 256}];
+  AuditAction action = 3 [(buf.validate.field).enum = {defined_only: true}];
+  google.protobuf.Timestamp start_time = 4;
+  google.protobuf.Timestamp end_time = 5;
+  int32 page_size = 6 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 500
+  }];
+  string page_token = 7 [(buf.validate.field).string = {max_len: 512}];
+}
+
+message ListAuditResponse {
+  repeated AuditEntry entries = 1;
+  string next_page_token = 2;
+}

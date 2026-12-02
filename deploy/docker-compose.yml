@@ -1,0 +1,141 @@
+name: config-platform
+
+x-go-service: &go-service
+  restart: unless-stopped
+  environment:
+    LOG_LEVEL: info
+    POSTGRES_DSN: postgres://config_platform:config_platform@postgres:5432/config_platform?sslmode=disable
+    REDIS_ADDR: redis:6379
+    KAFKA_BROKERS: kafka:9092
+    KAFKA_TOPIC: config.events
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    kafka-init:
+      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_DB: config_platform
+      POSTGRES_USER: config_platform
+      POSTGRES_PASSWORD: config_platform
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U config_platform -d config_platform"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7.4.12-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  kafka:
+    image: apache/kafka:4.3.2
+    ports:
+      - "${KAFKA_PORT:-29092}:29092"
+    environment:
+      CLUSTER_ID: config-platform-local-01
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:29092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:${KAFKA_PORT:-29092}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+
+  kafka-init:
+    image: apache/kafka:4.3.2
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/opt/kafka/bin/kafka-topics.sh"]
+    command:
+      - --bootstrap-server=kafka:9092
+      - --create
+      - --if-not-exists
+      - --topic=config.events
+      - --partitions=6
+      - --replication-factor=1
+      - --config=retention.ms=604800000
+      - --config=cleanup.policy=delete
+    restart: "no"
+
+  migrate:
+    image: config-platform/migrate:dev
+    build:
+      context: ..
+      args:
+        SERVICE: migrate
+    command: ["up"]
+    environment:
+      POSTGRES_DSN: postgres://config_platform:config_platform@postgres:5432/config_platform?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  config-api:
+    <<: *go-service
+    image: config-platform/config-api:dev
+    build:
+      context: ..
+      args:
+        SERVICE: config-api
+    ports:
+      - "${CONFIG_API_HTTP_PORT:-8080}:8080"
+      - "${CONFIG_API_GRPC_PORT:-9090}:9090"
+      - "${CONFIG_API_ADMIN_PORT:-8081}:8081"
+
+  outbox-relay:
+    <<: *go-service
+    image: config-platform/outbox-relay:dev
+    build:
+      context: ..
+      args:
+        SERVICE: outbox-relay
+    ports:
+      - "${OUTBOX_RELAY_ADMIN_PORT:-8082}:8081"
+
+  delivery-node:
+    <<: *go-service
+    image: config-platform/delivery-node:dev
+    build:
+      context: ..
+      args:
+        SERVICE: delivery-node
+    ports:
+      - "${DELIVERY_NODE_GRPC_PORT:-9091}:9090"
+      - "${DELIVERY_NODE_ADMIN_PORT:-8083}:8081"
+
+volumes:
+  postgres-data:
+  kafka-data:

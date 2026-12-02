@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1010" viewBox="0 0 1700 1010">
+<title>Архитектура системы распределённого управления конфигурациями</title>
+<rect x="0" y="0" width="1700" height="1010" fill="#FFFFFF"/>
+<text x="130" y="58" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#5B6B7B" text-anchor="middle" letter-spacing="1.5">АДМИНИСТРАТОР</text>
+<text x="540" y="58" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#5B6B7B" text-anchor="middle" letter-spacing="1.5">КОНТУР УПРАВЛЕНИЯ</text>
+<text x="890" y="58" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#5B6B7B" text-anchor="middle" letter-spacing="1.5">ШИНА СОБЫТИЙ</text>
+<text x="1240" y="58" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#5B6B7B" text-anchor="middle" letter-spacing="1.5">КОНТУР ДОСТАВКИ</text>
+<text x="1570" y="58" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#5B6B7B" text-anchor="middle" letter-spacing="1.5">ПОТРЕБИТЕЛИ</text>
+<rect x="258" y="78" width="1164" height="790" rx="20" ry="20" fill="#FCFEFF" stroke="#5B6B7B" stroke-width="1.4" stroke-dasharray="8 6"/>
+<text x="278" y="103" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="700" fill="#5B6B7B" text-anchor="start">Kubernetes-кластер · платформа конфигураций</text>
+<rect x="30" y="130" width="200" height="280" rx="14" ry="14" fill="#EAF6FA" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="62" cy="168" r="18" fill="#0A7E99"/>
+<text x="62" y="172.32" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">UI</text>
+<text x="92" y="165" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="18" font-weight="700" fill="#16202C" text-anchor="start">Web UI</text>
+<text x="92" y="186" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#5B6B7B" text-anchor="start">React · TypeScript</text>
+<line x1="50" y1="206" x2="210" y2="206" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="52" cy="229.9" r="3" fill="#0A7E99"/>
+<text x="64" y="234" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#16202C" text-anchor="start">Редактор + JSON Schema</text>
+<circle cx="52" cy="256.9" r="3" fill="#0A7E99"/>
+<text x="64" y="261" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#16202C" text-anchor="start">История и diff версий</text>
+<circle cx="52" cy="283.9" r="3" fill="#0A7E99"/>
+<text x="64" y="288" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#16202C" text-anchor="start">Откат в один клик</text>
+<circle cx="52" cy="310.9" r="3" fill="#0A7E99"/>
+<text x="64" y="315" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#16202C" text-anchor="start">Журнал аудита</text>
+<circle cx="52" cy="337.9" r="3" fill="#0A7E99"/>
+<text x="64" y="342" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#16202C" text-anchor="start">Feature flags</text>
+<circle cx="52" cy="364.9" r="3" fill="#0A7E99"/>
+<text x="64" y="369" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#16202C" text-anchor="start">Вход через OIDC</text>
+<polyline points="230.0,270.0 269.0,270.0" fill="none" stroke="#0A7E99" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="280.0,270.0 269.0,264.0 269.0,276.0" fill="#0A7E99"/>
+<rect x="280" y="130" width="60" height="280" rx="12" ry="12" fill="#EAF6FA" stroke="#BFE9F4" stroke-width="1.5"/>
+<text x="310" y="275" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="14" font-weight="700" fill="#16202C" text-anchor="middle" transform="rotate(-90 310 270)">Ingress · TLS · OIDC/JWT</text>
+<rect x="390" y="130" width="300" height="280" rx="14" ry="14" fill="#EAF6FA" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="422" cy="168" r="18" fill="#0A7E99"/>
+<text x="422" y="172.68" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Go</text>
+<text x="452" y="165" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="18" font-weight="700" fill="#16202C" text-anchor="start">Config API</text>
+<text x="452" y="186" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#5B6B7B" text-anchor="start">Go · REST (grpc-gateway) · ×N</text>
+<line x1="410" y1="206" x2="670" y2="206" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="414" cy="229.5" r="3" fill="#0A7E99"/>
+<text x="426" y="234" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">CRUD конфигураций и namespace</text>
+<circle cx="414" cy="256.5" r="3" fill="#0A7E99"/>
+<text x="426" y="261" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">Валидация по JSON Schema</text>
+<circle cx="414" cy="283.5" r="3" fill="#0A7E99"/>
+<text x="426" y="288" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">Версионирование и откат</text>
+<circle cx="414" cy="310.5" r="3" fill="#0A7E99"/>
+<text x="426" y="315" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">Оптимистичная блокировка</text>
+<circle cx="414" cy="337.5" r="3" fill="#0A7E99"/>
+<text x="426" y="342" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">RBAC и журнал аудита</text>
+<circle cx="414" cy="364.5" r="3" fill="#0A7E99"/>
+<text x="426" y="369" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">Запись события в outbox</text>
+<rect x="750" y="130" width="280" height="280" rx="14" ry="14" fill="#F5A524" stroke="#D98A10" stroke-width="1.5"/>
+<circle cx="782" cy="168" r="18" fill="#16202C"/>
+<line x1="780" y1="168" x2="780" y2="160" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="780" y1="168" x2="780" y2="176" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="780" y1="168" x2="789" y2="164" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="780" y1="168" x2="789" y2="172" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="780" cy="160" r="2.6" fill="#16202C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="780" cy="168" r="2.6" fill="#16202C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="780" cy="176" r="2.6" fill="#16202C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="789" cy="164" r="2.6" fill="#16202C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="789" cy="172" r="2.6" fill="#16202C" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="812" y="165" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="18" font-weight="700" fill="#16202C" text-anchor="start">Apache Kafka</text>
+<text x="812" y="186" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#16202C" text-anchor="start">KRaft · 3 брокера</text>
+<rect x="768" y="204" width="244" height="132" rx="10" ry="10" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="890" y="228" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="14" font-weight="700" fill="#16202C" text-anchor="middle">config.events</text>
+<rect x="779" y="240" width="32" height="44" rx="5" ry="5" fill="#FDF0D5" stroke="#D98A10" stroke-width="1.2"/>
+<text x="795" y="267" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="700" fill="#16202C" text-anchor="middle">P0</text>
+<rect x="817" y="240" width="32" height="44" rx="5" ry="5" fill="#FDF0D5" stroke="#D98A10" stroke-width="1.2"/>
+<text x="833" y="267" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="700" fill="#16202C" text-anchor="middle">P1</text>
+<rect x="855" y="240" width="32" height="44" rx="5" ry="5" fill="#FDF0D5" stroke="#D98A10" stroke-width="1.2"/>
+<text x="871" y="267" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="700" fill="#16202C" text-anchor="middle">P2</text>
+<rect x="893" y="240" width="32" height="44" rx="5" ry="5" fill="#FDF0D5" stroke="#D98A10" stroke-width="1.2"/>
+<text x="909" y="267" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="700" fill="#16202C" text-anchor="middle">P3</text>
+<rect x="931" y="240" width="32" height="44" rx="5" ry="5" fill="#FDF0D5" stroke="#D98A10" stroke-width="1.2"/>
+<text x="947" y="267" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="700" fill="#16202C" text-anchor="middle">P4</text>
+<rect x="969" y="240" width="32" height="44" rx="5" ry="5" fill="#FDF0D5" stroke="#D98A10" stroke-width="1.2"/>
+<text x="985" y="267" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="700" fill="#16202C" text-anchor="middle">P5</text>
+<text x="890" y="306" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="middle">6 партиций · ключ = namespace</text>
+<text x="890" y="324" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="middle">RF = 3 · min.insync.replicas = 2</text>
+<circle cx="782" cy="359.7" r="3" fill="#16202C"/>
+<text x="794" y="364" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="start">порядок в пределах namespace</text>
+<circle cx="782" cy="384.7" r="3" fill="#16202C"/>
+<text x="794" y="389" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="start">хранение 7 дней · replay</text>
+<rect x="1110" y="130" width="280" height="260" rx="14" ry="14" fill="#D5EDF5" stroke="#BFE9F4" stroke-width="1.5"/>
+<rect x="1100" y="140" width="280" height="260" rx="14" ry="14" fill="#D5EDF5" stroke="#BFE9F4" stroke-width="1.5"/>
+<rect x="1090" y="150" width="280" height="260" rx="14" ry="14" fill="#EAF6FA" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="1122" cy="186" r="18" fill="#0A7E99"/>
+<rect x="1113" y="177" width="18" height="7" rx="2" ry="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="1117" cy="180.5" r="1.3" fill="#FFFFFF"/>
+<rect x="1113" y="188" width="18" height="7" rx="2" ry="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="1117" cy="191.5" r="1.3" fill="#FFFFFF"/>
+<text x="1152" y="183" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="18" font-weight="700" fill="#16202C" text-anchor="start">Узлы доставки</text>
+<text x="1152" y="204" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#5B6B7B" text-anchor="start">Go · ×N реплик · stateless</text>
+<rect x="1108" y="222" width="244" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#BFE9F4" stroke-width="1.3"/>
+<text x="1230" y="243" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="middle">Kafka consumer · все партиции</text>
+<polyline points="1230.0,254.0 1230.0,261.0" fill="none" stroke="#0A7E99" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1230.0,268.0 1234.0,261.0 1226.0,261.0" fill="#0A7E99"/>
+<rect x="1108" y="268" width="244" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#BFE9F4" stroke-width="1.3"/>
+<text x="1230" y="289" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="middle">Индекс версий в памяти</text>
+<polyline points="1230.0,300.0 1230.0,307.0" fill="none" stroke="#0A7E99" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1230.0,314.0 1234.0,307.0 1226.0,307.0" fill="#0A7E99"/>
+<rect x="1108" y="314" width="244" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#BFE9F4" stroke-width="1.3"/>
+<text x="1230" y="335" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="middle">Fan-out hub · PreparedMsg</text>
+<polyline points="1230.0,346.0 1230.0,353.0" fill="none" stroke="#0A7E99" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1230.0,360.0 1234.0,353.0 1226.0,353.0" fill="#0A7E99"/>
+<rect x="1108" y="360" width="244" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#BFE9F4" stroke-width="1.3"/>
+<text x="1230" y="381" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="middle">gRPC Watch-стримы</text>
+<rect x="1470" y="130" width="200" height="80" rx="14" ry="14" fill="#EAF6FA" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="1502" cy="170" r="18" fill="#0A7E99"/>
+<text x="1502" y="173.6" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">SDK</text>
+<text x="1532" y="167" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="16" font-weight="700" fill="#16202C" text-anchor="start">Сервис A</text>
+<text x="1532" y="188" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="start">Go SDK · кэш</text>
+<rect x="1470" y="230" width="200" height="80" rx="14" ry="14" fill="#EAF6FA" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="1502" cy="270" r="18" fill="#0A7E99"/>
+<text x="1502" y="273.6" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">SDK</text>
+<text x="1532" y="267" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="16" font-weight="700" fill="#16202C" text-anchor="start">Сервис B</text>
+<text x="1532" y="288" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="start">Go SDK · кэш</text>
+<rect x="1470" y="330" width="200" height="80" rx="14" ry="14" fill="#EAF6FA" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="1502" cy="370" r="18" fill="#0A7E99"/>
+<text x="1502" y="373.6" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">SDK</text>
+<text x="1532" y="367" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="16" font-weight="700" fill="#16202C" text-anchor="start">Сервис N</text>
+<text x="1532" y="388" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="start">Go SDK · кэш</text>
+<polyline points="1392.0,270.0 1428.0,270.0 1463.9,180.2" fill="none" stroke="#0A7E99" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1468.0,170.0 1458.3,178.0 1469.5,182.4" fill="#0A7E99"/>
+<polyline points="1392.0,270.0 1428.0,270.0 1457.0,270.0" fill="none" stroke="#0A7E99" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1468.0,270.0 1457.0,264.0 1457.0,276.0" fill="#0A7E99"/>
+<polyline points="1392.0,270.0 1428.0,270.0 1463.9,359.8" fill="none" stroke="#0A7E99" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1468.0,370.0 1469.5,357.6 1458.3,362.0" fill="#0A7E99"/>
+<text x="1570" y="442" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="15" font-weight="700" fill="#0A7E99" text-anchor="middle">10 000+ подписок</text>
+<text x="1570" y="461" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="middle">gRPC bidi-stream · push / ack</text>
+<rect x="390" y="480" width="300" height="210" rx="14" ry="14" fill="#EAF6FA" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="422" cy="518" r="18" fill="#0A7E99"/>
+<ellipse cx="422" cy="512" rx="8" ry="3" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<path d="M 414 512 V 524 A 8 3 0 0 0 430 524 V 512" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<path d="M 414 518 A 8 3 0 0 0 430 518" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="452" y="515" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="18" font-weight="700" fill="#16202C" text-anchor="start">PostgreSQL</text>
+<text x="452" y="536" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#5B6B7B" text-anchor="start">источник истины · версии · аудит</text>
+<rect x="410" y="550" width="130" height="30" rx="7" ry="7" fill="#FFFFFF" stroke="#BFE9F4" stroke-width="1.3"/>
+<text x="475" y="570" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="400" fill="#16202C" text-anchor="middle">namespaces</text>
+<rect x="550" y="550" width="130" height="30" rx="7" ry="7" fill="#FFFFFF" stroke="#BFE9F4" stroke-width="1.3"/>
+<text x="615" y="570" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="400" fill="#16202C" text-anchor="middle">configs</text>
+<rect x="410" y="590" width="130" height="30" rx="7" ry="7" fill="#FFFFFF" stroke="#BFE9F4" stroke-width="1.3"/>
+<text x="475" y="610" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="700" fill="#16202C" text-anchor="middle">config_versions</text>
+<rect x="550" y="590" width="130" height="30" rx="7" ry="7" fill="#FFFFFF" stroke="#BFE9F4" stroke-width="1.3"/>
+<text x="615" y="610" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="400" fill="#16202C" text-anchor="middle">schemas</text>
+<rect x="410" y="630" width="130" height="30" rx="7" ry="7" fill="#FFFFFF" stroke="#BFE9F4" stroke-width="1.3"/>
+<text x="475" y="650" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="400" fill="#16202C" text-anchor="middle">audit_log</text>
+<rect x="550" y="630" width="130" height="30" rx="7" ry="7" fill="#FFFFFF" stroke="#D98A10" stroke-width="1.3"/>
+<text x="615" y="650" font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12" font-weight="700" fill="#16202C" text-anchor="middle">outbox</text>
+<rect x="750" y="480" width="280" height="210" rx="14" ry="14" fill="#EAF6FA" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="782" cy="518" r="18" fill="#0A7E99"/>
+<rect x="773" y="509" width="18" height="7" rx="2" ry="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="777" cy="512.5" r="1.3" fill="#FFFFFF"/>
+<rect x="773" y="520" width="18" height="7" rx="2" ry="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="777" cy="523.5" r="1.3" fill="#FFFFFF"/>
+<text x="812" y="515" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="18" font-weight="700" fill="#16202C" text-anchor="start">Outbox Relay</text>
+<text x="812" y="536" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#5B6B7B" text-anchor="start">Go · active / standby</text>
+<line x1="770" y1="554" x2="1010" y2="554" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="774" cy="577.7" r="3" fill="#0A7E99"/>
+<text x="786" y="582" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="start">LISTEN/NOTIFY + опрос outbox</text>
+<circle cx="774" cy="603.7" r="3" fill="#0A7E99"/>
+<text x="786" y="608" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="start">Idempotent producer, acks=all</text>
+<circle cx="774" cy="629.7" r="3" fill="#0A7E99"/>
+<text x="786" y="634" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="start">Снимок в Redis (CAS по версии)</text>
+<circle cx="774" cy="655.7" r="3" fill="#0A7E99"/>
+<text x="786" y="660" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="start">Лидер: pg_advisory_lock</text>
+<rect x="1090" y="480" width="300" height="210" rx="14" ry="14" fill="#EAF6FA" stroke="#BFE9F4" stroke-width="1.5"/>
+<circle cx="1122" cy="518" r="18" fill="#0A7E99"/>
+<ellipse cx="1122" cy="512" rx="8" ry="3" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<path d="M 1114 512 V 524 A 8 3 0 0 0 1130 524 V 512" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<path d="M 1114 518 A 8 3 0 0 0 1130 518" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="1152" y="515" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="18" font-weight="700" fill="#16202C" text-anchor="start">Redis</text>
+<text x="1152" y="536" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#5B6B7B" text-anchor="start">кэш актуальных снимков</text>
+<line x1="1110" y1="554" x2="1370" y2="554" stroke="#BFE9F4" stroke-width="1.5"/>
+<text x="1110" y="582" text-anchor="start"><tspan font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12.5" font-weight="700" fill="#0A7E99">cfg:{ns}:{key}</tspan><tspan font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#16202C"> → content, version</tspan></text>
+<text x="1110" y="608" text-anchor="start"><tspan font-family="Consolas, &#x27;JetBrains Mono&#x27;, &#x27;Liberation Mono&#x27;, &#x27;DejaVu Sans Mono&#x27;, monospace" font-size="12.5" font-weight="700" fill="#0A7E99">rev:{ns}</tspan><tspan font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#16202C"> → ревизия namespace</tspan></text>
+<circle cx="1114" cy="635.7" r="3" fill="#0A7E99"/>
+<text x="1126" y="640" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="start">быстрый старт и переподключение</text>
+<circle cx="1114" cy="660.7" r="3" fill="#0A7E99"/>
+<text x="1126" y="665" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="400" fill="#16202C" text-anchor="start">разгрузка PostgreSQL</text>
+<polyline points="340.0,270.0 379.0,270.0" fill="none" stroke="#0A7E99" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="390.0,270.0 379.0,264.0 379.0,276.0" fill="#0A7E99"/>
+<circle cx="365" cy="270" r="13" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="365" y="275.04" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<polyline points="540.0,410.0 540.0,469.0" fill="none" stroke="#0A7E99" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="540.0,480.0 546.0,469.0 534.0,469.0" fill="#0A7E99"/>
+<circle cx="540" cy="445" r="13" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="540" y="450.04" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="562" y="450" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="start">одна транзакция + outbox</text>
+<polyline points="690.0,585.0 739.0,585.0" fill="none" stroke="#0A7E99" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="750.0,585.0 739.0,579.0 739.0,591.0" fill="#0A7E99"/>
+<circle cx="720" cy="585" r="13" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="720" y="590.04" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<polyline points="890.0,480.0 890.0,421.0" fill="none" stroke="#0A7E99" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="890.0,410.0 884.0,421.0 896.0,421.0" fill="#0A7E99"/>
+<text x="906" y="450" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="start">публикация события</text>
+<polyline points="1030.0,585.0 1079.0,585.0" fill="none" stroke="#0A7E99" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1090.0,585.0 1079.0,579.0 1079.0,591.0" fill="#0A7E99"/>
+<polyline points="1030.0,270.0 1079.0,270.0" fill="none" stroke="#0A7E99" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1090.0,270.0 1079.0,264.0 1079.0,276.0" fill="#0A7E99"/>
+<circle cx="1060" cy="270" r="13" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1060" y="275.04" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<circle cx="1410" cy="270" r="13" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1410" y="275.04" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<polyline points="1240.0,480.0 1240.0,421.0" fill="none" stroke="#5B6B7B" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 5"/>
+<polygon points="1240.0,410.0 1234.0,421.0 1246.0,421.0" fill="#5B6B7B"/>
+<circle cx="1240" cy="445" r="13" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1240" y="450.04" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="1222" y="450" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="end">снимок при подписке</text>
+<polyline points="540.0,690.0 540.0,718.0 1406.0,718.0 1406.0,432.0 1350.0,432.0 1350.0,420.0" fill="none" stroke="#5B6B7B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 5"/>
+<polygon points="1350.0,410.0 1344.5,420.0 1355.5,420.0" fill="#5B6B7B"/>
+<text x="990" y="740" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="middle">fallback: промах или устаревший снимок в Redis → узел доставки читает из PostgreSQL</text>
+<rect x="280" y="762" width="1120" height="88" rx="12" ry="12" fill="#F6F8FA" stroke="#D5DDE5" stroke-width="1.3"/>
+<text x="300" y="798" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="15" font-weight="700" fill="#16202C" text-anchor="start">Наблюдаемость</text>
+<text x="300" y="820" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="400" fill="#5B6B7B" text-anchor="start">все компоненты: /metrics, трейсы, логи</text>
+<rect x="580" y="784" width="190" height="46" rx="9" ry="9" fill="#FFFFFF" stroke="#D5DDE5" stroke-width="1.2"/>
+<text x="675" y="803" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="700" fill="#16202C" text-anchor="middle">Prometheus</text>
+<text x="675" y="821" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="11.5" font-weight="400" fill="#5B6B7B" text-anchor="middle">метрики и алерты</text>
+<rect x="784" y="784" width="190" height="46" rx="9" ry="9" fill="#FFFFFF" stroke="#D5DDE5" stroke-width="1.2"/>
+<text x="879" y="803" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="700" fill="#16202C" text-anchor="middle">Grafana</text>
+<text x="879" y="821" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="11.5" font-weight="400" fill="#5B6B7B" text-anchor="middle">дашборды</text>
+<rect x="988" y="784" width="190" height="46" rx="9" ry="9" fill="#FFFFFF" stroke="#D5DDE5" stroke-width="1.2"/>
+<text x="1083" y="803" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="700" fill="#16202C" text-anchor="middle">OpenTelemetry</text>
+<text x="1083" y="821" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="11.5" font-weight="400" fill="#5B6B7B" text-anchor="middle">распределённые трейсы</text>
+<rect x="1192" y="784" width="190" height="46" rx="9" ry="9" fill="#FFFFFF" stroke="#D5DDE5" stroke-width="1.2"/>
+<text x="1287" y="803" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13" font-weight="700" fill="#16202C" text-anchor="middle">Loki + slog</text>
+<text x="1287" y="821" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="11.5" font-weight="400" fill="#5B6B7B" text-anchor="middle">структурные логи</text>
+<line x1="30" y1="884" x2="1670" y2="884" stroke="#E3E8EE" stroke-width="1.2"/>
+<circle cx="44" cy="910" r="11" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="44" y="914.32" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="66" y="915" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">Администратор меняет конфигурацию в Web UI → Config API</text>
+<circle cx="44" cy="944" r="11" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="44" y="948.32" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="66" y="949" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">Новая версия, аудит и запись outbox — в одной транзакции</text>
+<circle cx="44" cy="978" r="11" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="44" y="982.32" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="66" y="983" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">Relay публикует событие в Kafka и обновляет снимок в Redis</text>
+<circle cx="604" cy="910" r="11" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="604" y="914.32" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="626" y="915" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">Каждый узел доставки читает все партиции топика</text>
+<circle cx="604" cy="944" r="11" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="604" y="948.32" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="626" y="949" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">Push подписчикам по gRPC-стриму, SDK подтверждает ack</text>
+<circle cx="604" cy="978" r="11" fill="#F5A524" stroke="#FFFFFF" stroke-width="2"/>
+<text x="604" y="982.32" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="626" y="983" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">При подписке клиент получает недостающие версии из снимков</text>
+<polyline points="1190.0,920.0 1239.0,920.0" fill="none" stroke="#0A7E99" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1250.0,920.0 1239.0,914.0 1239.0,926.0" fill="#0A7E99"/>
+<text x="1264" y="925" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">путь изменения конфигурации</text>
+<polyline points="1190.0,960.0 1239.0,960.0" fill="none" stroke="#5B6B7B" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 5"/>
+<polygon points="1250.0,960.0 1239.0,954.0 1239.0,966.0" fill="#5B6B7B"/>
+<text x="1264" y="965" font-family="&#x27;Segoe UI&#x27;, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, &#x27;DejaVu Sans&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#16202C" text-anchor="start">чтение снимков (подписка, fallback)</text>
+</svg>

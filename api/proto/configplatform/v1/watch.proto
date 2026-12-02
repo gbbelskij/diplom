@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package configplatform.v1;
+
+import "buf/validate/validate.proto";
+import "configplatform/v1/events.proto";
+import "google/protobuf/timestamp.proto";
+
+service WatchService {
+  rpc Watch(stream WatchRequest) returns (stream WatchResponse);
+}
+
+message WatchRequest {
+  oneof kind {
+    option (buf.validate.oneof).required = true;
+    Subscribe subscribe = 1;
+    Unsubscribe unsubscribe = 2;
+    Ack ack = 3;
+  }
+}
+
+message Subscribe {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  repeated string keys = 2 [(buf.validate.field).repeated = {
+    max_items: 1000
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}
+    }
+  }];
+  map<string, int64> known_versions = 3 [(buf.validate.field).map = {
+    max_pairs: 10000
+    keys: {
+      string: {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}
+    }
+    values: {
+      int64: {gte: 0}
+    }
+  }];
+}
+
+message Unsubscribe {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+}
+
+message Ack {
+  string namespace = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{0,62}\\.[a-z][a-z0-9-]{0,62}$"}];
+  string key = 2 [(buf.validate.field).string = {pattern: "^[a-z0-9][a-z0-9._-]{0,127}$"}];
+  int64 version = 3 [(buf.validate.field).int64 = {gte: 1}];
+}
+
+message WatchResponse {
+  oneof kind {
+    ConfigEvent snapshot = 1;
+    ConfigEvent update = 2;
+    Heartbeat heartbeat = 3;
+    SyncComplete sync_complete = 4;
+    Resync resync = 5;
+  }
+}
+
+message Heartbeat {
+  google.protobuf.Timestamp server_time = 1;
+}
+
+message SyncComplete {
+  string namespace = 1;
+  int64 revision = 2;
+}
+
+enum ResyncReason {
+  RESYNC_REASON_UNSPECIFIED = 0;
+  RESYNC_REASON_SLOW_CONSUMER = 1;
+  RESYNC_REASON_SHUTTING_DOWN = 2;
+}
+
+message Resync {
+  ResyncReason reason = 1;
+  string message = 2;
+}

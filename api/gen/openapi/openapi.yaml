@@ -1,0 +1,883 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: Config Platform API
+    version: v1
+paths:
+    /v1/audit:
+        get:
+            tags:
+                - ConfigService
+            operationId: ConfigService_ListAudit
+            parameters:
+                - name: namespace
+                  in: query
+                  schema:
+                    type: string
+                - name: actor
+                  in: query
+                  schema:
+                    type: string
+                - name: action
+                  in: query
+                  schema:
+                    enum:
+                        - AUDIT_ACTION_UNSPECIFIED
+                        - AUDIT_ACTION_NAMESPACE_CREATE
+                        - AUDIT_ACTION_CONFIG_PUT
+                        - AUDIT_ACTION_CONFIG_ROLLBACK
+                        - AUDIT_ACTION_CONFIG_DELETE
+                        - AUDIT_ACTION_SCHEMA_PUT
+                    type: string
+                    format: enum
+                - name: startTime
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: endTime
+                  in: query
+                  schema:
+                    type: string
+                    format: date-time
+                - name: pageSize
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageToken
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListAuditResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/namespaces:
+        get:
+            tags:
+                - ConfigService
+            operationId: ConfigService_ListNamespaces
+            parameters:
+                - name: pageSize
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageToken
+                  in: query
+                  schema:
+                    type: string
+                - name: query
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListNamespacesResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - ConfigService
+            operationId: ConfigService_CreateNamespace
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateNamespaceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateNamespaceResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/namespaces/{namespace}/configs:
+        get:
+            tags:
+                - ConfigService
+            operationId: ConfigService_ListConfigs
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: pageSize
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageToken
+                  in: query
+                  schema:
+                    type: string
+                - name: query
+                  in: query
+                  schema:
+                    type: string
+                - name: kind
+                  in: query
+                  schema:
+                    enum:
+                        - CONFIG_KIND_UNSPECIFIED
+                        - CONFIG_KIND_JSON
+                        - CONFIG_KIND_FEATURE_FLAG
+                    type: string
+                    format: enum
+                - name: showDeleted
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListConfigsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/namespaces/{namespace}/configs/{key}:
+        get:
+            tags:
+                - ConfigService
+            operationId: ConfigService_GetConfig
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: key
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: version
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetConfigResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        put:
+            tags:
+                - ConfigService
+            operationId: ConfigService_PutConfig
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: key
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PutConfigRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PutConfigResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - ConfigService
+            operationId: ConfigService_DeleteConfig
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: key
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: expectedVersion
+                  in: query
+                  schema:
+                    type: string
+                - name: comment
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DeleteConfigResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/namespaces/{namespace}/configs/{key}/diff:
+        get:
+            tags:
+                - ConfigService
+            operationId: ConfigService_DiffVersions
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: key
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: fromVersion
+                  in: query
+                  schema:
+                    type: string
+                - name: toVersion
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DiffVersionsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/namespaces/{namespace}/configs/{key}/versions:
+        get:
+            tags:
+                - ConfigService
+            operationId: ConfigService_ListVersions
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: key
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: pageSize
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageToken
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListVersionsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/namespaces/{namespace}/configs/{key}:rollback:
+        post:
+            tags:
+                - ConfigService
+            operationId: ConfigService_Rollback
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: key
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RollbackRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RollbackResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/namespaces/{namespace}/configs/{key}:validate:
+        post:
+            tags:
+                - ConfigService
+            operationId: ConfigService_ValidateConfig
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: key
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ValidateConfigRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ValidateConfigResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/namespaces/{namespace}/schemas:
+        get:
+            tags:
+                - ConfigService
+            operationId: ConfigService_ListSchemas
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: pageSize
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageToken
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListSchemasResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/namespaces/{namespace}/schemas/{name}:
+        get:
+            tags:
+                - ConfigService
+            operationId: ConfigService_GetSchema
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: name
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: version
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetSchemaResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        put:
+            tags:
+                - ConfigService
+            operationId: ConfigService_PutSchema
+            parameters:
+                - name: namespace
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: name
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PutSchemaRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PutSchemaResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/namespaces/{name}:
+        get:
+            tags:
+                - ConfigService
+            operationId: ConfigService_GetNamespace
+            parameters:
+                - name: name
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetNamespaceResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+components:
+    schemas:
+        AuditEntry:
+            type: object
+            properties:
+                id:
+                    type: string
+                namespace:
+                    type: string
+                actor:
+                    type: string
+                action:
+                    enum:
+                        - AUDIT_ACTION_UNSPECIFIED
+                        - AUDIT_ACTION_NAMESPACE_CREATE
+                        - AUDIT_ACTION_CONFIG_PUT
+                        - AUDIT_ACTION_CONFIG_ROLLBACK
+                        - AUDIT_ACTION_CONFIG_DELETE
+                        - AUDIT_ACTION_SCHEMA_PUT
+                    type: string
+                    format: enum
+                target:
+                    type: string
+                version:
+                    type: string
+                diff:
+                    type: string
+                comment:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+        ConfigSummary:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                key:
+                    type: string
+                kind:
+                    enum:
+                        - CONFIG_KIND_UNSPECIFIED
+                        - CONFIG_KIND_JSON
+                        - CONFIG_KIND_FEATURE_FLAG
+                    type: string
+                    format: enum
+                currentVersion:
+                    type: string
+                schema:
+                    $ref: '#/components/schemas/SchemaRef'
+                deleted:
+                    type: boolean
+                updatedAt:
+                    type: string
+                    format: date-time
+        ConfigVersion:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                key:
+                    type: string
+                kind:
+                    enum:
+                        - CONFIG_KIND_UNSPECIFIED
+                        - CONFIG_KIND_JSON
+                        - CONFIG_KIND_FEATURE_FLAG
+                    type: string
+                    format: enum
+                version:
+                    type: string
+                revision:
+                    type: string
+                changeType:
+                    enum:
+                        - CHANGE_TYPE_UNSPECIFIED
+                        - CHANGE_TYPE_CREATED
+                        - CHANGE_TYPE_UPDATED
+                        - CHANGE_TYPE_ROLLED_BACK
+                        - CHANGE_TYPE_DELETED
+                    type: string
+                    format: enum
+                content:
+                    type: string
+                contentHash:
+                    type: string
+                author:
+                    type: string
+                comment:
+                    type: string
+                restoredFrom:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+        CreateNamespaceRequest:
+            type: object
+            properties:
+                name:
+                    type: string
+                description:
+                    type: string
+        CreateNamespaceResponse:
+            type: object
+            properties:
+                namespace:
+                    $ref: '#/components/schemas/Namespace'
+        DeleteConfigResponse:
+            type: object
+            properties:
+                config:
+                    $ref: '#/components/schemas/ConfigVersion'
+        DiffVersionsResponse:
+            type: object
+            properties:
+                from:
+                    $ref: '#/components/schemas/ConfigVersion'
+                to:
+                    $ref: '#/components/schemas/ConfigVersion'
+                jsonPatch:
+                    type: string
+        GetConfigResponse:
+            type: object
+            properties:
+                config:
+                    $ref: '#/components/schemas/ConfigVersion'
+                schema:
+                    $ref: '#/components/schemas/SchemaRef'
+        GetNamespaceResponse:
+            type: object
+            properties:
+                namespace:
+                    $ref: '#/components/schemas/Namespace'
+        GetSchemaResponse:
+            type: object
+            properties:
+                schema:
+                    $ref: '#/components/schemas/Schema'
+        GoogleProtobufAny:
+            type: object
+            properties:
+                '@type':
+                    type: string
+                    description: The type of the serialized message.
+            additionalProperties: true
+            description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+        ListAuditResponse:
+            type: object
+            properties:
+                entries:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/AuditEntry'
+                nextPageToken:
+                    type: string
+        ListConfigsResponse:
+            type: object
+            properties:
+                configs:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ConfigSummary'
+                nextPageToken:
+                    type: string
+        ListNamespacesResponse:
+            type: object
+            properties:
+                namespaces:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Namespace'
+                nextPageToken:
+                    type: string
+        ListSchemasResponse:
+            type: object
+            properties:
+                schemas:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Schema'
+                nextPageToken:
+                    type: string
+        ListVersionsResponse:
+            type: object
+            properties:
+                versions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ConfigVersion'
+                nextPageToken:
+                    type: string
+        Namespace:
+            type: object
+            properties:
+                name:
+                    type: string
+                description:
+                    type: string
+                configCount:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+        PutConfigRequest:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                key:
+                    type: string
+                content:
+                    type: string
+                expectedVersion:
+                    type: string
+                comment:
+                    type: string
+                kind:
+                    enum:
+                        - CONFIG_KIND_UNSPECIFIED
+                        - CONFIG_KIND_JSON
+                        - CONFIG_KIND_FEATURE_FLAG
+                    type: string
+                    format: enum
+                schema:
+                    $ref: '#/components/schemas/SchemaRef'
+        PutConfigResponse:
+            type: object
+            properties:
+                config:
+                    $ref: '#/components/schemas/ConfigVersion'
+        PutSchemaRequest:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                name:
+                    type: string
+                jsonSchema:
+                    type: string
+        PutSchemaResponse:
+            type: object
+            properties:
+                schema:
+                    $ref: '#/components/schemas/Schema'
+        RollbackRequest:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                key:
+                    type: string
+                toVersion:
+                    type: string
+                expectedVersion:
+                    type: string
+                comment:
+                    type: string
+        RollbackResponse:
+            type: object
+            properties:
+                config:
+                    $ref: '#/components/schemas/ConfigVersion'
+        Schema:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                name:
+                    type: string
+                version:
+                    type: integer
+                    format: int32
+                jsonSchema:
+                    type: string
+                author:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+        SchemaRef:
+            type: object
+            properties:
+                name:
+                    type: string
+                version:
+                    type: integer
+                    format: int32
+        Status:
+            type: object
+            properties:
+                code:
+                    type: integer
+                    description: The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].
+                    format: int32
+                message:
+                    type: string
+                    description: A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client.
+                details:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/GoogleProtobufAny'
+                    description: A list of messages that carry the error details.  There is a common set of message types for APIs to use.
+            description: 'The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).'
+        ValidateConfigRequest:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                key:
+                    type: string
+                content:
+                    type: string
+                kind:
+                    enum:
+                        - CONFIG_KIND_UNSPECIFIED
+                        - CONFIG_KIND_JSON
+                        - CONFIG_KIND_FEATURE_FLAG
+                    type: string
+                    format: enum
+                schema:
+                    $ref: '#/components/schemas/SchemaRef'
+        ValidateConfigResponse:
+            type: object
+            properties:
+                valid:
+                    type: boolean
+                violations:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ValidationViolation'
+        ValidationViolation:
+            type: object
+            properties:
+                path:
+                    type: string
+                message:
+                    type: string
+tags:
+    - name: ConfigService

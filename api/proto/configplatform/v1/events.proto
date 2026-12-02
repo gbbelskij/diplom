@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package configplatform.v1;
+
+import "google/protobuf/timestamp.proto";
+
+enum ConfigKind {
+  CONFIG_KIND_UNSPECIFIED = 0;
+  CONFIG_KIND_JSON = 1;
+  CONFIG_KIND_FEATURE_FLAG = 2;
+}
+
+enum ChangeType {
+  CHANGE_TYPE_UNSPECIFIED = 0;
+  CHANGE_TYPE_CREATED = 1;
+  CHANGE_TYPE_UPDATED = 2;
+  CHANGE_TYPE_ROLLED_BACK = 3;
+  CHANGE_TYPE_DELETED = 4;
+}
+
+message ConfigEvent {
+  string event_id = 1;
+  ChangeType change_type = 2;
+  string namespace = 3;
+  string key = 4;
+  ConfigKind kind = 5;
+  int64 version = 6;
+  int64 revision = 7;
+  bytes content = 8;
+  string content_hash = 9;
+  string author = 10;
+  google.protobuf.Timestamp created_at = 11;
+}

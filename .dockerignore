@@ -1,0 +1,11 @@
+.git
+.github
+bin
+deploy
+docs
+scripts
+tools
+**/*_test.go
+**/node_modules
+coverage.out
+*.md
