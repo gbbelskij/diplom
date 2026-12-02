@@ -869,7 +869,8 @@ config-platform/
 ├── docs/
 │   ├── architecture.md           этот документ
 │   ├── diagrams/
-│   └── adr/
+│   ├── adr/
+│   └── steps/                    журнал выполненных шагов
 ├── tools/                        Go-модуль с закреплёнными версиями генераторов, sqlc, goose
 ├── scripts/smoke.sh
 ├── .github/workflows/ci.yml

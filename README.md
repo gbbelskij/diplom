@@ -37,6 +37,7 @@ migrations/                  SQL-миграции goose, встроены в б�
 deploy/docker-compose.yml    локальное окружение
 docs/architecture.md         архитектура системы, diagrams/ — схемы
 docs/adr/                    архитектурные решения
+docs/steps/                  журнал выполненных шагов: что сделано и где лежит
 tools/                       закреплённые версии buf-плагинов, sqlc, goose
 ```
 
